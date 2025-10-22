@@ -42,7 +42,7 @@
 
 # If you don't want dnsmasq to poll /etc/resolv.conf or other resolv
 # files for changes and re-read them then uncomment this.
-#no-poll
+no-poll
 
 # Add other name servers here, with domain specs if they are for
 # non-public domains.
@@ -82,18 +82,18 @@
 # specified interfaces (and the loopback) give the name of the
 # interface (eg eth0) here.
 # Repeat the line for more than one interface.
-interface=lan0
-interface=wlan0
+interface=eth0
+#interface=wlan0
 
 # Or you can specify which interface _not_ to listen on
 #except-interface=
 # Or which to listen on by address (remember to include 127.0.0.1 if
 # you use this.)
-listen-address=192.168.2.1
+#listen-address=192.168.2.1
 # If you want dnsmasq to provide only DNS service on an interface,
 # configure it as shown above, and then use the following line to
 # disable DHCP on it.
-#no-dhcp-interface=wan0 ecat0
+#no-dhcp-interface=eth0
 
 # On systems which support it, dnsmasq binds the wildcard address,
 # even when it is listening on only some interfaces. It then discards
@@ -124,13 +124,16 @@ expand-hosts
 # 3) Provides the domain part for "expand-hosts"
 #domain=willowgarage.com
 
-#dhcp-range=10.68.0.100,10.68.0.199,12h
-dhcp-range=lan0,10.68.0.100,10.68.0.199,12h
-dhcp-range=wlan0,192.168.2.2,192.168.2.254,255.255.255.0,12h
+#dhcp-range=eth0,10.68.0.100,10.68.0.199,12h
+#dhcp-range=wlan0,192.168.2.2,192.168.2.254,255.255.255.0,12h
+
+#amaldo // commenting out giving IPs  ONLY static leases
+dhcp-range=10.68.0.0,static,255.255.255.0
 
 
-dhcp-option-force=option:router,192.168.2.1
-dhcp-option-force=option:dns-server,192.168.2.1
+
+#dhcp-option-force=option:router,192.168.2.1
+#dhcp-option-force=option:dns-server,192.168.2.1
 bind-dynamic
 no-hosts
 # Uncomment this to enable the integrated DHCP server, you need
@@ -162,7 +165,9 @@ no-hosts
 #dhcp-host=00:23:8b:*:*:*,00:1e:68:*:*:*,10.68.0.2
 
 # Made by Devon Ash, at Clearpath Robotics (TheRobotG0d)
-dhcp-host=00:23:8b:*:*:*,00:1e:68:*:*:*,d0:50:99:*:*:*,10.68.0.2
+#dhcp-host=00:23:8b:*:*:*,00:1e:68:*:*:*,d0:50:99:*:*:*,10.68.0.2
+# For IAI:
+dhcp-host=a8:a1:59:c7:06:29,10.68.0.2
 
 # Always set the name of the host with hardware address
 # 11:22:33:44:55:66 to be "fred"
@@ -207,11 +212,8 @@ dhcp-host=00:23:8b:*:*:*,00:1e:68:*:*:*,d0:50:99:*:*:*,10.68.0.2
 # any machine with ethernet address starting 11:22:33:
 #dhcp-host=11:22:33:*:*:*,net:red
 
-# Ignore any clients which are specified in dhcp-host lines
-# or /etc/ethers. Equivalent to ISC "deny unkown-clients".
-# This relies on the special "known" tag which is set when
-# a host is matched.
-#dhcp-ignore=#known
+#IAI Ignore unknown hosts, to only serve static leases
+#dhcp-ignore=tag:!known
 
 # Send extra options which are tagged as "red" to any machine whose
 # DHCP vendorclass string includes the substring "Linux"
@@ -477,7 +479,7 @@ cache-size=1500
 
 # For debugging purposes, log each DNS query as it passes through
 # dnsmasq.
-#log-queries
+log-queries
 
 # Log lots of extra information about DHCP transactions.
 log-dhcp

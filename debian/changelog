@@ -1,3 +1,11 @@
+pr2-netboot (0.5.47-focal) stable; urgency=medium
+
+  * Compile for focal
+  * remove dependency on executable-selector 
+  * add conflict with inetutils-inetd as it blocks atftpd
+
+ -- Alexis Maldonado <amaldo@pr2a>  Wed, 22 Nov 2023 19:14:13 +0100
+
 pr2-netboot (0.5.46-precise) stable; urgency=low
 
   * Incrementing to SVN: r1239

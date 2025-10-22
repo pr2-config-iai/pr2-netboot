@@ -62,7 +62,7 @@ mount -n -t nfs $NFS_OPT ${NFS_SERV}:/${UPATH}/overlay /${UPATH}/overlay
 unionmount()
 {
 	dir=$1
-
+	mkdir -p ${UPATH}/overlay/$dir  #if not existant, create dir
 	mount -n --bind /$dir /$UPATH/master/$dir
 	host="/${UPATH}/overlay/${dir}=RW"
 	common="/$UPATH/master/${dir}=RO"
@@ -72,21 +72,17 @@ unionmount()
 
 unionmount_ro()
 {
-	dir=$1
-
-	mount -n --bind /$dir /$UPATH/master/$dir
-	host="/${UPATH}/overlay/${dir}=RW"
-	common="/$UPATH/master/${dir}=RO"
-
-	$UBIN $FUSE_OPT $UNION_OPT ${host}:${common} /$UPATH/union/$dir
-	mount -n --bind /$UPATH/union/$dir /$dir
-	mount -o remount,ro /$dir
+        dir=$1
+        unionmount $dir
+        mount -n -o remount,ro,bind /$dir
 }
 
-
+#Instead of mounting /etc ro, I mount it 'writable', then overwrite mtab, and make it ro
+unionmount etc
+cat /proc/mounts > /etc/mtab
+mount -n -o remount,ro,bind /etc
 
 unionmount var
-unionmount_ro etc
 
 
 # Run init
